@@ -43,3 +43,71 @@ copy.addEventListener("click", async () => {
   }
   setTimeout(() => copy.textContent = "Copy email", 2500);
 });
+
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Typing line
+const typed = document.getElementById("typed");
+const lines = ["build Shopify stores.", "design web pages.", "support users with IT.", "love solving problems."];
+if (!calm) {
+  let line = 0, pos = lines[0].length, step = -1;
+  (function tick() {
+    pos += step;
+    typed.textContent = lines[line].slice(0, pos);
+    let wait = step > 0 ? 75 : 35;
+    if (step > 0 && pos === lines[line].length) { step = -1; wait = 1600; }
+    else if (step < 0 && pos === 0) { step = 1; line = (line + 1) % lines.length; }
+    setTimeout(tick, wait);
+  })();
+}
+
+// Seamless skills strip
+const strip = document.querySelector(".marquee div");
+strip.innerHTML += strip.innerHTML;
+
+// Sections appear while scrolling
+if (!calm) {
+  const show = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); show.unobserve(e.target); }
+  }), { threshold: .12 });
+  document.querySelectorAll("h2, .about-grid, .skill-grid, .project, .timeline li, .activities").forEach(el => {
+    el.classList.add("reveal"); show.observe(el);
+  });
+}
+
+// Progress bar and back-to-top button
+const bar = document.querySelector(".progress"), up = document.querySelector(".top");
+addEventListener("scroll", () => {
+  bar.style.transform = `scaleX(${scrollY / (document.documentElement.scrollHeight - innerHeight)})`;
+  up.classList.toggle("show", scrollY > 600);
+}, { passive: true });
+
+// Photo follows the mouse a little
+const hero = document.querySelector(".hero"), portrait = document.querySelector(".portrait");
+if (!calm && matchMedia("(pointer: fine)").matches) {
+  hero.addEventListener("mousemove", e => {
+    const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+    portrait.style.transform = `translate(${x * 18}px, ${y * 12}px)`;
+  });
+}
+
+// Light / dark theme
+const theme = document.querySelector(".theme");
+const setTheme = dark => {
+  document.documentElement.classList.toggle("dark", dark);
+  theme.setAttribute("aria-pressed", dark);
+};
+try { setTheme(localStorage.getItem("theme") === "dark"); } catch {}
+theme.addEventListener("click", () => {
+  const dark = !document.documentElement.classList.contains("dark");
+  setTheme(dark);
+  try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch {}
+});
+
+// Contact form opens the visitor's email app
+document.getElementById("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const data = new FormData(e.target);
+  location.href = "mailto:shaikhjasmin2830@gmail.com?subject=" + encodeURIComponent("Portfolio enquiry from " + data.get("name")) +
+    "&body=" + encodeURIComponent(data.get("message"));
+});

@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<div class="progress" aria-hidden="true"></div>
 <header class="nav">
   <a class="logo" href="#home">Jasmin<span>.</span></a>
   <button class="menu" aria-expanded="false" aria-controls="links">Menu</button>
@@ -18,12 +19,15 @@
     <a href="#education">Education</a>
     <a class="btn small" href="#contact">Contact me</a>
   </nav>
+  <button class="theme" aria-label="Switch light or dark theme" aria-pressed="false"></button>
 </header>
 
 <main>
 <section class="hero" id="home">
   <div class="hero-text">
-    <h1>Jasmin Mumtaz Shaikh</h1>
+    <p class="hello">Hello, I am</p>
+    <h1>Jasmin Shaikh</h1>
+    <p class="typing">I <span id="typed">build Shopify stores.</span></p>
     <p class="sub">B.Sc IT graduate from Mumbai. Pick the role you are hiring for:</p>
     <div class="roles" role="group" aria-label="Choose a role">
       <button data-role="shopify" aria-pressed="true">Shopify &amp; E-commerce</button>
@@ -40,10 +44,17 @@
     </div>
   </div>
   <div class="portrait">
-    <div class="arch"></div>
-    <img src="assets/jasmin.webp" alt="Jasmin Shaikh smiling, in a navy blazer">
+    <div class="ring"></div>
+    <div class="frame"><img src="assets/jasmin.webp" alt="Jasmin Shaikh smiling, in a navy blazer"></div>
+    <div class="float f1"><strong>30+</strong> products in my demo store</div>
+    <div class="float f2"><strong>7.3</strong> CGPA in B.Sc IT</div>
+    <div class="float f3">Open to work</div>
   </div>
 </section>
+
+<div class="marquee" aria-hidden="true"><div>
+  <span>Shopify</span><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>MySQL</span><span>Liquid</span><span>SEO</span><span>Canva</span><span>MS Excel</span><span>Git &amp; GitHub</span>
+</div></div>
 
 <section class="about" id="about">
   <h2>About me</h2>
@@ -75,7 +86,7 @@
 
   <article class="project">
     <div class="art shop" aria-hidden="true">
-      <div class="win"><div class="bar"><i></i><i></i><i></i></div><div class="banner"></div><div class="tiles"><b></b><b></b><b></b></div></div>
+      <div class="win"><div class="bar"><i></i><i></i><i></i></div><div class="banner">New festive collection</div><div class="tiles"><b><svg viewBox="0 0 60 80"><path d="M22 6h16l14 10-6 13-5-3 7 48H12l7-48-5 3-6-13z"/><path class="neck" d="M24 6q6 12 12 0M30 14v18"/></svg></b><b><svg viewBox="0 0 60 80"><path d="M22 6h16l14 10-6 13-5-3 7 48H12l7-48-5 3-6-13z"/><path class="neck" d="M24 6q6 12 12 0M30 14v18"/></svg></b><b><svg viewBox="0 0 60 80"><path d="M22 6h16l14 10-6 13-5-3 7 48H12l7-48-5 3-6-13z"/><path class="neck" d="M24 6q6 12 12 0M30 14v18"/></svg></b></div><div class="cart">Add to cart</div></div>
     </div>
     <div>
       <h3>Women's Ethnic Wear, a Shopify store</h3>
@@ -86,7 +97,7 @@
 
   <article class="project">
     <div class="art library" aria-hidden="true">
-      <div class="shelf"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+      <div class="win"><div class="bar"><i></i><i></i><i></i></div><div class="row head">Library desk</div><div class="row">Issue a book<em>Member record</em></div><div class="row">Return a book<em>Due date check</em></div><div class="row">Late return<em>Fine calculated</em></div></div>
     </div>
     <div>
       <h3>Library Management System</h3>
@@ -96,7 +107,10 @@
   </article>
 
   <article class="project">
-    <div class="art site" aria-hidden="true"><code>&lt;h1&gt;Jasmin&lt;/h1&gt;</code></div>
+    <div class="art site" aria-hidden="true"><pre><span>&lt;section</span> class="hero"<span>&gt;</span>
+  <span>&lt;h1&gt;</span>Jasmin Shaikh<span>&lt;/h1&gt;</span>
+  <span>&lt;p&gt;</span>Shopify | Web | IT<span>&lt;/p&gt;</span>
+<span>&lt;/section&gt;</span></pre></div>
     <div>
       <h3>Personal portfolio website</h3>
       <p>A responsive website to showcase my projects and skills.</p>
@@ -130,9 +144,15 @@
     <button class="btn" id="copy">Copy email</button>
     <a class="btn ghost" href="tel:+918625830172">Call +91 86258 30172</a>
   </div>
+  <form id="form">
+    <label>Your name<input name="name" required autocomplete="name"></label>
+    <label>Your message<textarea name="message" rows="4" required></textarea></label>
+    <button class="btn">Open in email app</button>
+  </form>
   <footer>Jasmin Mumtaz Shaikh, Mumbai, Maharashtra</footer>
 </section>
 </main>
+<a class="top" href="#home" aria-label="Back to top">&#8593;</a>
 <script src="js/script.js"></script>
 </body>
 </html>
